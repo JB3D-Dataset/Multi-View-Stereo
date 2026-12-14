@@ -148,7 +148,113 @@ The first row shows exemplary input images. The following rows display the resul
 
 ## NVS and 3D Gaussian Splatting
 
-The NVS/3DGS benchmark is work in progress. Rendering metrics, evaluation views, baseline configurations, and quantitative results will be published after the protocol has been finalized.
+NVS results are available for five 3D Gaussian Splatting approaches:
+
+- [Original 3DGS](https://github.com/graphdeco-inria/gaussian-splatting)
+- [ORBSLAM-NoposeGS](https://www.researchgate.net/publication/403279639_A-3DGS_Accelerated_3D_Gaussian_Splatting_from_Aerial_Imagery_with_SLAM_and_Sensor-Based_Priors)
+- [Sensor-DPT](https://www.researchgate.net/publication/403279639_A-3DGS_Accelerated_3D_Gaussian_Splatting_from_Aerial_Imagery_with_SLAM_and_Sensor-Based_Priors)
+- [CF-3DGS](https://github.com/NVlabs/CF-3DGS)
+- [NoposeGS](https://github.com/Schmiddo/noposegs)
+
+For a detailed breakdown of the evaluation process we refer to [the article behind ORBSLAM-NoposeGS and Sensor-DPT](https://www.researchgate.net/publication/403279639_A-3DGS_Accelerated_3D_Gaussian_Splatting_from_Aerial_Imagery_with_SLAM_and_Sensor-Based_Priors).
+A couple of changes have been made to the evaluation process. While the article uses the ORB-SLAM3 keyframes for the method evaluations, the results below use the 3 fps trajectories from the dataset.
+An exception is ORBSLAM-NoposeGS, which still uses the ORB-SLAM3 keyframes.
+
+### Quantitative Results
+
+As with the MVS results, the results are also available as a [machine-readable csv](./docs/nvs_3dgs_results.csv).
+For some scenes, CF-3DGS did not finish due to high VRAM usage.
+
+<details>
+<summary><strong>Day 1 results</strong></summary>
+
+| Scene | Method | PSNR ↑ (dB) | SSIM ↑ | LPIPS ↓ | POS ↓ (m) | ROT ↓ (°) | ATE ↓ (m) | Poses ↓ (s) | Scene ↓ (s) | Total ↓ (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Main stage I | 3DGS | 29.430 | 0.913 | 0.128 | – | – | – | – | – | 1,839 |
+| Main stage I | CF-3DGS | 24.347 | 0.671 | 0.202 | – | – | – | – | – | 25,819 |
+| Main stage I | NoposeGS | 23.680 | 0.671 | 0.423 | 5.605 | 13.344 | 5.947 | 31 | 2,624 | 2,655 |
+| Main stage I | OS-NGS | 28.878 | 0.879 | 0.198 | 0.249 | 1.148 | 0.270 | 243 | 896 | 1,139 |
+| Main stage I | Sensor-DPT | 25.608 | 0.746 | 0.351 | 0.465 | 1.590 | 0.483 | 30 | 994 | 1,024 |
+| Main stage II | 3DGS | 24.300 | 0.748 | 0.286 | – | – | – | – | – | 1,698 |
+| Main stage II | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Main stage II | NoposeGS | 19.028 | 0.474 | 0.647 | 61.389 | 80.714 | 65.143 | 44 | 3,678 | 3,722 |
+| Main stage II | OS-NGS | 24.522 | 0.704 | 0.368 | 0.462 | 1.150 | 0.487 | 303 | 1,097 | 1,400 |
+| Main stage II | Sensor-DPT | 23.305 | 0.638 | 0.430 | 0.580 | 0.445 | 0.628 | 44 | 1,135 | 1,179 |
+| Flight to entrance | 3DGS | 27.074 | 0.825 | 0.198 | – | – | – | – | – | 2,190 |
+| Flight to entrance | CF-3DGS | 26.583 | 0.762 | 0.180 | – | – | – | – | – | 13,106 |
+| Flight to entrance | NoposeGS | 22.637 | 0.586 | 0.477 | 49.829 | 42.820 | 53.661 | 18 | 2,022 | 2,040 |
+| Flight to entrance | OS-NGS | 27.314 | 0.793 | 0.277 | 0.673 | 1.141 | 0.801 | 114 | 906 | 1,020 |
+| Flight to entrance | Sensor-DPT | 21.752 | 0.555 | 0.465 | 3.370 | 2.776 | 3.950 | 21 | 923 | 944 |
+| Entrance I | 3DGS | 25.432 | 0.773 | 0.252 | – | – | – | – | – | 2,297 |
+| Entrance I | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Entrance I | NoposeGS | 19.930 | 0.472 | 0.646 | 73.845 | 148.329 | 81.200 | 78 | 5,375 | 5,453 |
+| Entrance I | OS-NGS | 24.293 | 0.680 | 0.393 | 0.461 | 1.089 | 0.525 | 661 | 1,164 | 1,825 |
+| Entrance I | Sensor-DPT | 23.088 | 0.604 | 0.462 | 0.685 | 0.587 | 0.760 | 79 | 1,262 | 1,341 |
+| Second stage I | 3DGS | 27.540 | 0.812 | 0.245 | – | – | – | – | – | 1,594 |
+| Second stage I | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Second stage I | NoposeGS | 22.563 | 0.596 | 0.557 | 26.107 | 22.065 | 27.905 | 34 | 3,225 | 3,259 |
+| Second stage I | OS-NGS | 27.157 | 0.781 | 0.316 | 0.735 | 1.226 | 0.756 | 243 | 951 | 1,194 |
+| Second stage I | Sensor-DPT | 26.713 | 0.741 | 0.378 | 0.394 | 1.164 | 0.421 | 33 | 1,084 | 1,117 |
+| Garden I | 3DGS | 25.218 | 0.762 | 0.274 | – | – | – | – | –  | 1,608 |
+| Garden I | CF-3DGS | 18.940 | 0.424 | 0.443 | – | – | – | – | –  | 47,497 |
+| Garden I | NoposeGS | 20.648 | 0.487 | 0.616 | 15.296 | 23.895 | 19.746 | 51 | 3,778 | 3,829 |
+| Garden I | OS-NGS | 25.366 | 0.724 | 0.351 | 0.469 | 1.162 | 0.561 | 426 | 1,079 | 1,505 |
+| Garden I | Sensor-DPT | 24.813 | 0.684 | 0.392 | 0.478 | 0.888 | 0.532 | 57 | 1,145 | 1,202 |
+| Food stalls I | 3DGS | 26.926 | 0.827 | 0.234 | – | – | – | – | –  | 1,505 |
+| Food stalls I | CF-3DGS | 2.853 | 0.578 | 0.306 | – | – | – | – | –  | 33,931 |
+| Food stalls I | NoposeGS | 22.452 | 0.550 | 0.528 | 12.454 | 12.219 | 15.815 | 40 | 3,130 | 3,170 |
+| Food stalls I | OS-NGS | 27.270 | 0.792 | 0.304 | 0.210 | 1.190 | 0.221 | 307 | 931 | 1,238 |
+| Food stalls I | Sensor-DPT | 25.477 | 0.712 | 0.381 | 0.293 | 0.647 | 0.318 | 76 | 1,119 | 1,195 |
+| Garden II | 3DGS | 27.128 | 0.830 | 0.209 | – | – | – | – | –  | 1,601 |
+| Garden II | CF-3DGS | 20.885 | 0.464 | 0.381 | – | – | – | – | –  | 17,430 |
+| Garden II | NoposeGS | 21.595 | 0.512 | 0.522 | 17.941 | 34.170 | 19.852 | 25 | 2,436 | 2,461 |
+| Garden II | OS-NGS | 27.675 | 0.819 | 0.248 | 0.119 | 1.152 | 0.127 | 160 | 835 | 995 |
+| Garden II | Sensor-DPT | 25.554 | 0.723 | 0.321 | 0.333 | 1.176 | 0.361 | 25 | 1,045 | 1,070 |
+
+</details>
+
+<details>
+<summary><strong>Day 2 results</strong></summary>
+
+| Scene | Method | PSNR ↑ (dB) | SSIM ↑ | LPIPS ↓ | POS ↓ (m) | ROT ↓ (°) | ATE ↓ (m) | Poses ↓ (s) | Scene ↓ (s) | Total ↓ (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Main stage III | 3DGS | 27.312 | 0.862 | 0.177 | – | – | – | – | –  | 1,857 |
+| Main stage III | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Main stage III | NoposeGS | 22.517 | 0.616 | 0.480 | 12.356 | 16.841 | 13.229 | 42 | 3,442 | 3,484 |
+| Main stage III | OS-NGS | 27.080 | 0.813 | 0.276 | 0.337 | 1.155 | 0.344 | 375 | 913 | 1,288 |
+| Main stage III | Sensor-DPT | 25.896 | 0.759 | 0.336 | 0.251 | 0.744 | 0.274 | 44 | 1,097 | 1,141 |
+| Entrance II | 3DGS | 23.635 | 0.733 | 0.284 | – | – | – | – | –  | 1,717 |
+| Entrance II | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Entrance II | NoposeGS | 20.214 | 0.458 | 0.586 | 25.127 | 19.511 | 28.240 | 41 | 3,406 | 3,447 |
+| Entrance II | OS-NGS | 23.909 | 0.688 | 0.362 | 0.132 | 1.111 | 0.142 | 387 | 1,105 | 1,492 |
+| Entrance II | Sensor-DPT | 23.027 | 0.628 | 0.416 | 0.300 | 0.623 | 0.325 | 42 | 1,147 | 1,189 |
+| Entrance III | 3DGS | 24.879 | 0.788 | 0.239 | – | – | – | – | –  | 1,998 |
+| Entrance III | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Entrance III | NoposeGS | 20.404 | 0.505 | 0.559 | 23.096 | 29.749 | 25.192 | 41 | 3,457 | 3,498 |
+| Entrance III | OS-NGS | 24.353 | 0.720 | 0.341 | 0.152 | 1.070 | 0.175 | 347 | 1,141 | 1,488 |
+| Entrance III | Sensor-DPT | 22.745 | 0.621 | 0.417 | 0.333 | 0.511 | 0.354 | 42 | 1,329 | 1,371 |
+| Second stage II | 3DGS | 26.047 | 0.773 | 0.254 | – | – | – | – | –  | 1,794 |
+| Second stage II | CF-3DGS | – | – | – | – | – | – | – | – | – |
+| Second stage II | NoposeGS | 20.653 | 0.521 | 0.614 | 53.430 | 28.682 | 55.416 | 58 | 4,877 | 4,935 |
+| Second stage II | OS-NGS | 25.843 | 0.705 | 0.377 | 0.262 | 1.169 | 0.297 | 523 | 1,345 | 1,868 |
+| Second stage II | Sensor-DPT | 24.925 | 0.656 | 0.431 | 0.426 | 1.008 | 0.474 | 59 | 1,583 | 1,642 |
+| Food stalls II | 3DGS | 26.871 | 0.833 | 0.216 | – | – | – | – | –  | 1,528 |
+| Food stalls II | CF-3DGS | 22.007 | 0.556 | 0.332 | – | – | – | – | –  | 18,009 |
+| Food stalls II | NoposeGS | 22.277 | 0.577 | 0.493 | 12.479 | 15.327 | 13.518 | 24 | 2,353 | 2,377 |
+| Food stalls II | OS-NGS | 26.603 | 0.787 | 0.295 | 0.390 | 1.129 | 0.393 | 170 | 888 | 1,058 |
+| Food stalls II | Sensor-DPT | 24.324 | 0.685 | 0.382 | 0.433 | 0.480 | 0.534 | 26 | 961 | 987 |
+| Garden III | 3DGS | 24.911 | 0.750 | 0.289 | – | – | – | – | –  | 1,456 |
+| Garden III | CF-3DGS | 19.902 | 0.438 | 0.417 | – | – | – | – | –  | 17,997 |
+| Garden III | NoposeGS | 19.649 | 0.479 | 0.593 | 20.358 | 31.251 | 23.139 | 27 | 2,596 | 2,623 |
+| Garden III | OS-NGS | 25.553 | 0.741 | 0.325 | 0.182 | 1.120 | 0.198 | 175 | 956 | 1,131 |
+| Garden III | Sensor-DPT | 22.825 | 0.609 | 0.434 | 0.589 | 0.786 | 0.644 | 30 | 1,107 | 1,137 |
+</details>
+
+### Qualitative Results
+
+The first row shows exemplary ground truth images. The following rows display the NVS results from the evaluated methods rendered from the same perspective.
+
+![Qualitative NVS point cloud results for Day 1](docs/images/jb3d_nvs_3dgs.webp)
 
 ## Evaluation
 
