@@ -157,8 +157,8 @@ NVS results are available for five 3D Gaussian Splatting approaches:
 - [NoposeGS](https://github.com/Schmiddo/noposegs)
 
 For a detailed breakdown of the evaluation process we refer to [the article behind ORBSLAM-NoposeGS and Sensor-DPT](https://www.researchgate.net/publication/403279639_A-3DGS_Accelerated_3D_Gaussian_Splatting_from_Aerial_Imagery_with_SLAM_and_Sensor-Based_Priors).
-
-The NVS/3DGS benchmark is work in progress. Qualitative results will be published after the protocol has been finalized.
+A couple of changes have been made to the evaluation process. While the article uses the ORB-SLAM3 keyframes for the method evaluations, the results below use the 3 fps trajectories from the dataset.
+An exception is ORBSLAM-NoposeGS, which still uses the ORB-SLAM3 keyframes.
 
 ### Quantitative Results
 
@@ -249,6 +249,11 @@ As with the MVS results, the results are also available as a [machine-readable c
 | Garden III | Sensor-DPT | 22.825 | 0.609 | 0.434 | 0.589 | 0.786 | 0.644 | 30 | 1,107 | 1,137 |
 </details>
 
+### Qualitative Results
+
+The first row shows exemplary ground truth images. The following rows display the NVS results from the evaluated methods rendered from the same perspective.
+
+![Qualitative NVS point cloud results for Day 1](docs/images/jb3d_nvs_3dgs.webp)
 
 ## Evaluation
 
