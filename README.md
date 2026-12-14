@@ -163,6 +163,7 @@ An exception is ORBSLAM-NoposeGS, which still uses the ORB-SLAM3 keyframes.
 ### Quantitative Results
 
 As with the MVS results, the results are also available as a [machine-readable csv](./docs/nvs_3dgs_results.csv).
+For some scenes, CF-3DGS did not finish due to high VRAM usage.
 
 <details>
 <summary><strong>Day 1 results</strong></summary>
