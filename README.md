@@ -30,9 +30,27 @@ __We have discovered a minor error in our export script that has caused a slight
 
 
 
+## Extracting the video frames
 
+The dataset ships each sequence as a video (`video.MP4`) with camera poses listed by frame name in `images.txt`
+(every 10th frame) and `images_30fps.txt` (every frame), e.g. `00000530.png`. Frames without a pose are not listed.
 
+**A frame name is the time index of the frame, not its position in the video stream:**
 
+```bash
+name = floor(t * f + 0.5)
+```
+
+where `t` is the presentation timestamp of the frame in seconds and `f` is the average frame rate of the recording
+(number of frames / duration).
+
+## Thermal camera calibration
+
+Although the thermal imagery is not part of our 3D benchmark, we did perform some experiments with it. The resulting camera calibration using COLMAP for the sparse reconstruction is as follows:
+
+```bash
+OPENCV 640 512 760.63641273685721 756.4645281229474 320 256 -0. 34424777629113185 0.078087976540791512 0.0010292206787788679 -0.00045438089611551144
+```
 ## MVS Point Cloud Benchmark
 
 The current release compares four reconstruction approaches:
@@ -181,7 +199,7 @@ The evaluation code is released under the [MIT License](LICENSE). The JB3D datas
 If you use JB3D in your research, please cite:
 
 ```bibtex
-@unpublished{Hermann_JB3D,
+@article{Hermann_JB3D,
 	author  = {Hermann, M. and B{\"o}hmer, D. and Hinz, S. and Weinmann, M.},
 	title   = {JB3D: An Aerial Video Dataset With Per-Frame Camera Poses and LiDAR Ground Truth for Multi-View Stereo and Novel View Synthesis Benchmarking},
 	journal = {ISPRS Open Journal of Photogrammetry and Remote Sensing},
